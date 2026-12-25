@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>Fourfold — Singapore 4D Results & History</title>
+  <style>
+    :root {
+      --bg:#f4f6fa;
+      --surface:#fff;
+      --ink:#142039;
+      --muted:#68758a;
+      --border:#e5eaf2;
+      --navy:#0b1220;
+      --blue:#2864ed;
+      --blue-soft:#edf3ff;
+      --green:#10785b;
+      --gold:#ffcf70;
+      --radius:18px;
+      --shadow:0 8px 30px #152b4910;
+    }
+    * { box-sizing:border-box }
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font:14px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    button,input,select,textarea { font:inherit }
+    button,a,input,select,textarea { -webkit-tap-highlight-color:transparent }
+    button { cursor:pointer }
+    button:disabled { cursor:not-allowed; opacity:.4 }
+    a { color:var(--blue) }
+    button:focus-visible,a:focus-visible,input:focus-visible,
+    select:focus-visible,textarea:focus-visible {
+      outline:3px solid #84b2ff;
+      outline-offset:3px;
+    }
+    h1,h2,h3,p { margin-top:0 }
+    h1 { font-size:clamp(28px,4vw,42px); line-height:1.15; letter-spacing:-1.4px }
+    h2 { font-size:20px; letter-spacing:-.5px; margin-bottom:5px }
+    h3 { font-size:15px; margin-bottom:12px }
+    small,.muted { color:var(--muted) }
+    .wrap { max-width:1240px; margin:auto; padding:0 28px }
+    .top {
+      background:var(--navy);
+      color:#fff;
+      border-bottom:1px solid #ffffff12;
+    }
+    .top-inner {
+      min-height:82px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+    .brand {
+      color:inherit;
+      text-decoration:none;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-size:23px;
+      font-weight:800;
+      letter-spacing:-.7px;
+    }
+    .brand-icon {
+      display:grid;
+      grid-template-columns:repeat(2,7px);
+      gap:4px;
+      padding:12px;
+      background:var(--blue);
+      border-radius:12px;
+    }
+    .brand-icon i { width:7px; height:7px; background:white; border-radius:2px }
+    .brand small {
+      display:block;
+      color:#93a2bc;
+      font-size:10px;
+      letter-spacing:1.8px;
+      font-weight:600;
+    }
+    .top-note { color:#afbdd3; font-size:12px; text-align:right }
+    .top-note strong { color:#e5ebf7; display:block; font-size:13px }
+    .nav-shell { background:var(--navy) }
+    nav { display:flex; gap:30px; overflow:auto; scrollbar-width:none }
+    nav button {
+      color:#9dacbf;
+      background:none;
+      border:0;
+      border-bottom:3px solid transparent;
+      padding:17px 0;
+      white-space:nowrap;
+      font-weight:600;
+    }
+    nav button.active { color:white; border-bottom-color:var(--gold) }
+    .notice {
+      margin-top:24px;
+      padding:12px 16px;
+      background:#fff7e7;
+      border:1px solid #f1dfb8;
+      color:#77551e;
+      border-radius:12px;
+      font-size:12px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .notice button {
+      margin-left:auto;
+      border:0;
+      color:inherit;
+      background:none;
+      font-weight:700;
+      white-space:nowrap;
+    }
+    main { padding-top:30px!important; padding-bottom:48px!important }
+    .page-head {
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:20px;
+      margin-bottom:25px;
+    }
+    .page-head p { margin-bottom:0; color:var(--muted) }
+    .eyebrow {
+      color:var(--blue);
+      font-size:11px;
+      letter-spacing:1.8px;
+      font-weight:800;
+      text-transform:uppercase;
+      margin-bottom:9px;
+    }
+    .pill {
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      padding:5px 10px;
+      border-radius:99px;
+      background:var(--blue-soft);
+      color:var(--blue);
+      font-size:11px;
+      font-weight:700;
+      white-space:nowrap;
+    }
+    .dot { width:6px; height:6px; border-radius:50%; background:currentColor }
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:7px;
+      min-height:40px;
+      border:1px solid var(--border);
+      border-radius:9px;
+      padding:9px 14px;
+      background:white;
+      color:var(--ink);
+      font-weight:600;
+      text-decoration:none;
+    }
+    .btn:hover { background:#f0f4fa }
+    .btn.primary { background:var(--blue); border-color:var(--blue); color:white }
+    .btn.primary:hover { background:#1c52ce }
+    .btn.dark { background:#1d2c46; color:white; border-color:#34435d }
+    .btn.small { min-height:32px; padding:5px 10px; font-size:12px }
+    .row { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+    .spread { justify-content:space-between }
+    .layout { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:24px }
+    .stack { display:grid; gap:20px; align-content:start }
+    .card {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .pad { padding:24px }
+    .card-head {
+      padding:20px 24px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      border-bottom:1px solid var(--border);
+    }
+    .card-head h2,.card-head h3 { margin:0 }
+    .draw-hero {
+      background:radial-gradient(ellipse at 85% 5%,#25416a 0,transparent 60%),var(--navy);
+      padding:25px;
+      color:white;
+    }
+    .draw-hero .muted { color:#a5b4ce }
+    .draw-hero .pill { background:#ffffff14; color:#d8e3f8 }
+    .draw-date { font-size:24px; letter-spacing:-.6px; margin:8px 0 3px }
+    .prizes { display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:12px; margin-top:25px }
+    .prize { padding:18px 8px; text-align:center; border:1px solid #ffffff19; border-radius:13px; background:#ffffff06 }
+    .prize.first { background:var(--gold); color:#3d2d11; border-color:var(--gold) }
+    .prize-label { font-size:10px; text-transform:uppercase; letter-spacing:1.5px; font-weight:700 }
+    .number {
+      font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+      font-variant-numeric:tabular-nums;
+      letter-spacing:3px;
+      font-weight:800;
+    }
+    .prize button { color:inherit; border:0; background:none; font-size:clamp(26px,4vw,41px); padding:8px 0 0; width:100% }
+    .number-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:10px }
+    .number-chip {
+      border:1px solid var(--border);
+      border-radius:8px;
+      background:#f8faff;
+      text-align:center;
+      padding:11px 3px;
+      font-size:19px;
+      letter-spacing:1.5px;
+      color:var(--ink);
+    }
+    .number-chip:hover { border-color:var(--blue); color:var(--blue); background:var(--blue-soft) }
+    .section-label { display:flex; justify-content:space-between; margin-bottom:13px; align-items:center }
+    .section-label h3 { margin:0 }
+    .section-label small { font-size:11px }
+    .divider { height:1px; background:var(--border); margin:22px 0 }
+    input,select,textarea {
+      border:1px solid #dce3ed;
+      background:white;
+      color:var(--ink);
+      border-radius:9px;
+      padding:10px 12px;
+      min-width:0;
+      max-width:100%;
+    }
+    input[type=date] { min-height:40px }
+    label { display:grid; gap:6px; color:var(--muted); font-size:12px; font-weight:600 }
+    .full { width:100% }
+    .searchbox { display:flex; gap:8px; margin:16px 0 9px }
+    .searchbox input { width:100%; font-size:19px; letter-spacing:4px; font-weight:700 }
+    .coverage-line { display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--border); font-size:12px }
+    .coverage-line:last-child { border:0 }
+    .coverage-line span { color:var(--muted) }
+    .coverage-line strong { text-align:right }
+    .mini-callout { background:#edf3ff; border:1px solid #dbe6fd; border-radius:var(--radius); padding:22px }
+    .mini-callout h3 { font-size:17px }
+    .mini-callout p { color:#59708e; font-size:12px }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; margin-bottom:22px }
+    .stat { padding:20px; background:white; border:1px solid var(--border); border-radius:14px }
+    .stat .value { display:block; font-size:28px; line-height:1.4; letter-spacing:-1px; font-weight:800 }
+    .stat .label { color:var(--muted); font-size:12px }
+    .filters { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; margin-bottom:20px }
+    .filters label { flex:1; min-width:135px }
+    .filters .btn { min-height:43px }
+    .table-scroll { overflow:auto }
+    table { width:100%; border-collapse:collapse; white-space:nowrap }
+    th { color:var(--muted); background:#f9fafc; font-size:11px; text-transform:uppercase; letter-spacing:.7px; text-align:left }
+    th,td { padding:14px 20px; border-bottom:1px solid var(--border) }
+    tbody tr:last-child td { border-bottom:0 }
+    tbody tr:hover { background:#fafcff }
+    td .num-link { font-size:16px; letter-spacing:1.4px }
+    .num-link { background:none; padding:0; border:0; color:var(--blue); font-weight:700; font-family:ui-monospace,monospace }
+    .pagination { padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12px; color:var(--muted) }
+    .empty { padding:40px 24px; text-align:center; color:var(--muted) }
+    .empty strong { color:var(--ink); display:block; font-size:18px; margin-bottom:8px }
+    .perms { display:grid; grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); gap:10px }
+    .perm { border:1px solid var(--border); border-radius:10px; padding:12px; background:white; text-align:left; color:var(--ink) }
+    .perm.hit { background:#f0f6ff; border-color:#cddfff }
+    .perm strong { display:block; font:700 19px ui-monospace,monospace; letter-spacing:2px }
+    .perm small { display:block; margin-top:3px; font-size:11px }
+    .breakdown { display:grid; gap:14px }
+    .bar-row { display:grid; grid-template-columns:95px 1fr 30px; gap:12px; align-items:center; font-size:12px }
+    .track { background:#edf1f7; height:7px; border-radius:10px; overflow:hidden }
+    .fill { background:var(--blue); height:100%; border-radius:10px }
+    .watch-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
+    .watch-number { font:800 32px ui-monospace,monospace; letter-spacing:4px }
+    .data-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px }
+    pre { overflow:auto; background:#f5f7fb; padding:16px; border-radius:10px; font-size:12px; color:#43536a }
+    textarea { width:100%; min-height:180px; font:12px/1.6 ui-monospace,monospace; resize:vertical }
+    footer { border-top:1px solid var(--border); background:white; padding:24px 0 32px; color:var(--muted); font-size:11px }
+    footer .row { align-items:flex-start }
+    footer strong { color:var(--ink) }
+    #toast {
+      position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+      background:#142039; color:white; padding:12px 20px;
+      border-radius:12px; box-shadow:0 8px 35px #0003;
+      z-index:10; max-width:90vw; text-align:center;
+    }
+    [hidden] { display:none!important }
+    @media(max-width:950px) {
+      .layout { grid-template-columns:1fr }
+      .layout > aside { display:grid; grid-template-columns:1fr 1fr; gap:18px }
+      .layout > aside > :last-child { grid-column:1/-1 }
+      .watch-grid { grid-template-columns:repeat(2,1fr) }
+    }
+    @media(max-width:620px) {
+      .wrap { padding:0 16px }
+      .top-inner { min-height:74px }
+      .top-note { display:none }
+      nav { gap:24px }
+      nav button { font-size:12px }
+      .notice { align-items:flex-start }
+      .notice button { white-space:normal }
+      .page-head { align-items:flex-start; flex-direction:column }
+      h1 { margin-bottom:10px }
+      .pad,.card-head { padding:19px }
+      .draw-hero { padding:19px }
+      .prizes { gap:7px; grid-template-columns:1fr 1fr 1fr }
+      .prize { padding:15px 4px }
+      .prize button { font-size:28px; letter-spacing:1px }
+      .number-grid { gap:7px }
+      .number-chip { font-size:16px; letter-spacing:1px }
+      .layout > aside,.data-grid,.watch-grid { grid-template-columns:1fr }
+      .stats { grid-template-columns:1fr 1fr; gap:10px }
+      .stat { padding:15px }
+      .stat .value { font-size:24px }
+      .filters label { min-width:calc(50% - 12px) }
+      .filters label:first-child { min-width:100% }
+      th,td { padding:12px 14px }
+      .draw-date { font-size:21px }
+    }
+    @media print {
+      header,.nav-shell,.notice,aside,footer,.no-print,#toast { display:none!important }
+      body { background:white }
+      .layout { display:block }
+      .card { box-shadow:none; break-inside:avoid }
+      main { padding:0!important }
+      .draw-hero { background:#fff; color:#111; border-bottom:1px solid #ccc }
+      .draw-hero .muted { color:#555 }
+      .prize { border:1px solid #ccc }
+      .prize.first { background:#eee; color:#111 }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#" aria-label="Fourfold home">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>fourfold<small>EVERY DRAW. EVERY DIGIT.</small></span>
+      </a>
+      <div class="top-note">
+        <strong>Singapore 4D, in one place.</strong>
+        Results · History · Permutations
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-shell">
+    <nav class="wrap" aria-label="Main navigation">
+      <button class="active" data-tab="results" aria-current="page">Latest results</button>
+      <button data-tab="history">Results archive</button>
+      <button data-tab="explorer">Number explorer</button>
+      <button data-tab="saved">Saved numbers <span id="saved-count"></span></button>
+      <button data-tab="data">Data & exports</button>
+    </nav>
+  </div>
+
+  <div class="wrap">
+    <div class="notice">
+      <span aria-hidden="true">ⓘ</span>
+      <span id="dataset-notice"></span>
+      <button data-tab="data">Manage data →</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="page-results">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">Your daily number check</div>
+          <h1>The draw. At a glance.</h1>
+          <p>All 23 winning numbers. A little less searching.</p>
+        </div>
+        <div class="row no-print">
+          <button class="btn" id="prev-draw" aria-label="Previous available draw">←</button>
+          <label><span class="muted">Select a date</span><input type="date" id="result-date"></label>
+          <button class="btn" id="next-draw" aria-label="Next available draw">→</button>
+        </div>
+      </div>
+
+      <div class="layout">
+        <div class="stack">
+          <div id="results-content"></div>
+          <div class="card pad no-print">
+            <div class="row spread">
+              <div>
+                <h3 style="margin-bottom:4px">A number caught your eye?</h3>
+                <small>Click any winning number to explore its history.</small>
+              </div>
+              <button class="btn small" onclick="window.print()">Print results</button>
+            </div>
+          </div>
+        </div>
+        <aside class="stack">
+          <div class="card pad">
+            <span class="pill">NUMBER EXPLORER</span>
+            <h2 style="margin-top:14px">Every number has a past.</h2>
+            <p class="muted" style="font-size:12px">Find appearances, prize categories and every distinct permutation.</p>
+            <form id="quick-search" class="searchbox">
+              <input id="quick-number" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+                placeholder="e.g. 1234" aria-label="Four-digit number" required>
+              <button class="btn primary" type="submit" aria-label="Explore number">→</button>
+            </form>
+            <small>Leading zeroes welcome. Try 0123.</small>
+          </div>
+          <div class="card pad">
+            <h3>Inside the archive</h3>
+            <div id="coverage"></div>
+            <button class="btn full" data-tab="history" style="margin-top:15px">Browse draw history →</button>
+          </div>
+          <div class="mini-callout">
+            <h3>24 ways to look at 1234.</h3>
+            <p>Four different digits create 24 unique permutations. Repeated digits create fewer. We count the actual combinations, not assumptions.</p>
+            <button class="btn small" data-explore="1234">Explore permutations →</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="page-history" hidden>
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">The archive</div>
+          <h1>Look back. Find more.</h1>
+          <p>Search the loaded archive by date, number and prize.</p>
+        </div>
+        <button class="btn" id="export-history">Export matching draws ↓</button>
+      </div>
+      <form id="history-form" class="card pad filters">
+        <label>Four-digit number (optional)
+          <input id="history-number" placeholder="Any number" inputmode="numeric" maxlength="4" pattern="[0-9]{4}">
+        </label>
+        <label>Match type
+          <select id="history-mode"><option value="exact">Exact number</option><option value="perm">All permutations</option></select>
+        </label>
+        <label>Prize
+          <select id="history-prize">
+            <option value="all">Any prize</option><option value="first">1st prize</option>
+            <option value="second">2nd prize</option><option value="third">3rd prize</option>
+            <option value="starters">Starter</option><option value="consolation">Consolation</option>
+          </select>
+        </label>
+        <label>From<input type="date" id="history-from"></label>
+        <label>Through<input type="date" id="history-to"></label>
+        <button class="btn primary" type="submit">Search</button>
+        <button class="btn" type="button" id="reset-history">Reset</button>
+      </form>
+      <div id="history-content" class="card"></div>
+    </section>
+
+    <section id="page-explorer" hidden>
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">Number intelligence, not predictions</div>
+          <h1>Go beyond the winning number.</h1>
+          <p>Exact appearances. Permutation families. The full historical picture.</p>
+        </div>
+      </div>
+      <form id="explorer-form" class="card pad filters">
+        <label>Your number
+          <input id="explorer-number" value="1234" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required>
+        </label>
+        <label>Analysis
+          <select id="explorer-mode"><option value="perm">All unique permutations</option><option value="exact">Exact number only</option></select>
+        </label>
+        <label>From<input type="date" id="explorer-from"></label>
+        <label>Through<input type="date" id="explorer-to"></label>
+        <button class="btn primary" type="submit">Analyse number</button>
+        <button class="btn" type="button" id="save-number">☆ Save</button>
+      </form>
+      <div id="explorer-content"></div>
+    </section>
+
+    <section id="page-saved" hidden>
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">Your personal shortlist</div>
+          <h1>Keep your numbers close.</h1>
+          <p>Saved on this browser. Exact-number statistics across the loaded archive.</p>
+        </div>
+        <button class="btn primary" data-tab="explorer">Explore a number</button>
+      </div>
+      <div id="saved-content"></div>
+    </section>
+
+    <section id="page-data" hidden>
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">Transparent by design</div>
+          <h1>Know your data.</h1>
+          <p>Coverage is a fact, not a marketing claim.</p>
+        </div>
+      </div>
+      <div class="data-grid">
+        <div class="stack">
+          <div class="card pad">
+            <h2>Import a results archive</h2>
+            <p class="muted">Import JSON using the schema below. Four-digit numbers must be strings to preserve leading zeroes.</p>
+            <label>JSON file<input type="file" id="import-file" accept=".json,application/json"></label>
+            <p class="muted" style="margin:16px 0 8px">Or paste JSON</p>
+            <textarea id="import-text" aria-label="Results JSON" placeholder='{"draws": [...]}'></textarea>
+            <div class="row" style="margin-top:12px">
+              <button class="btn primary" id="import-paste">Validate & replace archive</button>
+            </div>
+            <p class="muted" style="font-size:12px;margin:12px 0 0">Imports replace the local archive after confirmation. Validation checks format and completeness, not authenticity. Export a backup first.</p>
+          </div>
+          <div class="card pad">
+            <h2>Take your data with you</h2>
+            <p class="muted">JSON preserves the import format. CSV contains one row per winning number.</p>
+            <div class="row">
+              <button class="btn" id="export-json">Export JSON</button>
+              <button class="btn" id="export-csv">Export CSV</button>
+              <button class="btn" id="restore-demo">Restore demo</button>
+            </div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card pad">
+            <h2>Current coverage</h2>
+            <div id="data-coverage" style="margin-top:14px"></div>
+            <p class="muted" style="font-size:12px;margin:14px 0 0">
+              Earliest and latest dates do not prove continuous coverage.
+              This prototype cannot certify that any imported archive contains every historical draw.
+            </p>
+          </div>
+          <div class="card pad">
+            <h3>Import schema</h3>
+            <pre>{
+  "draws": [
+    {
+      "id": "YOUR-DRAW-ID",
+      "date": "2026-01-01",
+      "first": "0123",
+      "second": "4567",
+      "third": "8901",
+      "starters": ["...10 numbers..."],
+      "consolation": ["...10 numbers..."]
+    }
+  ]
+}</pre>
+            <small>Use a unique draw ID and date, three top prizes, ten starters, and ten consolation numbers. Each draw must contain 23 distinct four-digit strings. The abbreviated example above is not a valid import.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="row spread">
+        <div><strong>fourfold</strong> · An independent 4D history interface.</div>
+        <div>Not affiliated with or endorsed by Singapore Pools.</div>
+      </div>
+      <p style="margin:12px 0 0;max-width:930px">
+        Historical frequency does not predict future results. A number being absent does not make it “due”.
+        Verify results with the official operator before relying on them. For adults 18+; information only.
+        If gambling is causing harm, contact Singapore’s National Problem Gambling Helpline at 1800-6-668-668.
+      </p>
+    </div>
+  </footer>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+    const KEY = "fourfold.archive.v1";
+    const SAVED_KEY = "fourfold.saved.v1";
+    const names = {
+      first:"1st prize", second:"2nd prize", third:"3rd prize",
+      starters:"Starter", consolation:"Consolation"
+    };
+    const tabs = ["results","history","explorer","saved","data"];
+    const esc = value => String(value).replace(/[&<>"']/g, c =>
+      ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const numValid = n => /^[0-9]{4}$/.test(n);
+    const signature = n => n.split("").sort().join("");
+    const format = date => new Intl.DateTimeFormat("en-SG", {
+      day:"numeric",month:"short",year:"numeric",timeZone:"UTC"
+    }).format(new Date(date+"T12:00:00Z"));
+    const longFormat = date => new Intl.DateTimeFormat("en-SG", {
+      weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"
+    }).format(new Date(date+"T12:00:00Z"));
+    function singaporeToday() {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone:"Asia/Singapore",year:"numeric",month:"2-digit",day:"2-digit"
+      }).formatToParts(new Date());
+      const part = type => parts.find(p => p.type === type).value;
+      return `${part("year")}-${part("month")}-${part("day")}`;
+    }
+    function rows(draw) {
+      return [
+        {number:draw.first,prize:"first"},
+        {number:draw.second,prize:"second"},
+        {number:draw.third,prize:"third"},
+        ...draw.starters.map(number => ({number,prize:"starters"})),
+        ...draw.consolation.map(number => ({number,prize:"consolation"}))
+      ];
+    }
+    function permutations(number) {
+      const result = new Set();
+      function walk(prefix,rest) {
+        if (!rest.length) { result.add(prefix); return; }
+        for (let i=0;i<rest.length;i++)
+          walk(prefix+rest[i],rest.slice(0,i)+rest.slice(i+1));
+      }
+      walk("",number);
+      return [...result].sort();
+    }
+
+    // Synthetic data, never represented as actual Singapore Pools results.
+    function makeDemo() {
+      const draws = [];
+      let seed = 4127;
+      const random = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      const day = new Date(singaporeToday()+"T12:00:00Z");
+      const family = permutations("1234");
+      for (let i=0;draws.length<60;i++) {
+        const date = new Date(day);
+        date.setUTCDate(day.getUTCDate()-i);
+        if (![0,3,6].includes(date.getUTCDay())) continue;
+        const numbers = new Set();
+        if (draws.length % 7 === 0)
+          numbers.add(family[Math.floor(random()*family.length)]);
+        while (numbers.size < 23)
+          numbers.add(String(Math.floor(random()*10000)).padStart(4,"0"));
+        const n = [...numbers];
+        draws.push({
+          id:`DEMO-${String(60-draws.length).padStart(3,"0")}`,
+          date:date.toISOString().slice(0,10),
+          first:n[0],second:n[1],third:n[2],
+          starters:n.slice(3,13),consolation:n.slice(13,23)
+        });
+      }
+      return {kind:"demo",draws};
+    }
+
+    function validate(payload) {
+      const input = Array.isArray(payload) ? payload : payload?.draws;
+      if (!Array.isArray(input) || !input.length)
+        throw Error("Provide a non-empty draws array.");
+      if (input.length > 100000)
+        throw Error("This browser prototype supports up to 100,000 draws.");
+      const ids = new Set(), dates = new Set();
+      const draws = input.map((d,i) => {
+        const fail = text => { throw Error(`Draw ${i+1}: ${text}`); };
+        if (!d || typeof d !== "object") fail("expected a draw object.");
+        if (typeof d.id !== "string" || !d.id.trim() || d.id.length > 100)
+          fail("id must be a non-empty string of at most 100 characters.");
+        if (typeof d.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(d.date))
+          fail("use a YYYY-MM-DD date.");
+        const parsed = new Date(d.date+"T12:00:00Z");
+        if (isNaN(parsed) || parsed.toISOString().slice(0,10) !== d.date)
+          fail("invalid calendar date.");
+        if (d.date > singaporeToday()) fail("future results are not accepted.");
+        if (ids.has(d.id.trim()) || dates.has(d.date))
+          fail("duplicate draw ID or draw date.");
+        if (!Array.isArray(d.starters) || d.starters.length !== 10 ||
+            !Array.isArray(d.consolation) || d.consolation.length !== 10)
+          fail("exactly 10 starters and 10 consolation numbers are required.");
+        const clean = {
+          id:d.id.trim(),date:d.date,first:d.first,second:d.second,third:d.third,
+          starters:[...d.starters],consolation:[...d.consolation]
+        };
+        const numbers = rows(clean).map(r => r.number);
+        if (numbers.some(n => typeof n !== "string" || !numValid(n)))
+          fail("every number must be a four-digit string.");
+        if (new Set(numbers).size !== 23)
+          fail("the 23 winning numbers must be distinct.");
+        ids.add(clean.id); dates.add(clean.date);
+        return clean;
+      });
+      return draws.sort((a,b) => b.date.localeCompare(a.date));
+    }
+
+    let dataset;
+    try {
+      const stored = JSON.parse(localStorage.getItem(KEY));
+      dataset = stored ? {
+        kind:stored.kind === "demo" ? "demo" : "imported",
+        draws:validate(stored)
+      } : makeDemo();
+    } catch { dataset = makeDemo(); }
+
+    let saved = [];
+    try {
+      const stored = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+      if (Array.isArray(stored))
+        saved = [...new Set(stored.filter(n => typeof n === "string" && numValid(n)))];
+    } catch {}
+
+    let historyPage = 1;
+    let matchPage = 1;
+    let currentTab = "results";
+    let historyQuery = {number:"",mode:"exact",prize:"all",from:"",to:""};
+    let explorerQuery = {number:"1234",mode:"perm",from:"",to:""};
+    let toastTimer;
+
+    function toast(message) {
+      $("toast").textContent = message;
+      $("toast").hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $("toast").hidden = true,4500);
+    }
+    function persist() {
+      try {
+        localStorage.setItem(KEY,JSON.stringify(dataset));
+        return true;
+      } catch {
+        toast("Loaded in memory only. Browser storage is unavailable or full; export a backup.");
+        return false;
+      }
+    }
+    function coverageHTML() {
+      const d = dataset.draws;
+      return `
+        <div class="coverage-line"><span>Dataset</span><strong>${dataset.kind === "demo" ? "Synthetic demonstration" : "User import · unverified"}</strong></div>
+        <div class="coverage-line"><span>Draws loaded</span><strong>${d.length.toLocaleString()}</strong></div>
+        <div class="coverage-line"><span>Earliest loaded draw</span><strong>${format(d.at(-1).date)}</strong></div>
+        <div class="coverage-line"><span>Latest loaded draw</span><strong>${format(d[0].date)}</strong></div>
+        <div class="coverage-line"><span>Complete since day one?</span><strong>Not verified</strong></div>`;
+    }
+    function updateChrome() {
+      $("dataset-notice").textContent = dataset.kind === "demo"
+        ? "DEMO MODE — All displayed results are synthetic examples, not official winning numbers."
+        : "IMPORTED ARCHIVE — User-supplied results. Authenticity and historical completeness are not verified.";
+      $("coverage").innerHTML = coverageHTML();
+      $("data-coverage").innerHTML = coverageHTML();
+      $("saved-count").textContent = saved.length ? `(${saved.length})` : "";
+    }
+    function showTab(tab) {
+      if (!tabs.includes(tab)) return;
+      currentTab = tab;
+      tabs.forEach(name => $("page-"+name).hidden = name !== tab);
+      document.querySelectorAll("nav [data-tab]").forEach(button => {
+        const active = button.dataset.tab === tab;
+        button.classList.toggle("active",active);
+        if (active) button.setAttribute("aria-current","page");
+        else button.removeAttribute("aria-current");
+      });
+      if (tab === "history") renderHistory();
+      if (tab === "explorer") renderExplorer();
+      if (tab === "saved") renderSaved();
+    }
+    function numLink(n) {
+      return `<button class="num-link" data-explore="${n}">${n}</button>`;
+    }
+    function renderResults() {
+      const date = $("result-date").value;
+      const draw = dataset.draws.find(d => d.date === date);
+      $("prev-draw").disabled = !dataset.draws.some(d => d.date < date);
+      $("next-draw").disabled = !dataset.draws.some(d => d.date > date);
+      if (!draw) {
+        $("results-content").innerHTML = `
+          <div class="card empty">
+            <strong>No result in this archive for ${format(date)}</strong>
+            This may be a non-draw date, an unpublished result, or missing data.
+            <div style="margin-top:18px"><button class="btn" data-date="${dataset.draws[0].date}">View latest available draw</button></div>
+          </div>`;
+        return;
+      }
+      const grid = numbers => numbers.map(n =>
+        `<button class="number number-chip" data-explore="${n}" aria-label="Explore ${n}">${n}</button>`
+      ).join("");
+      const source = dataset.kind === "demo" ? "SYNTHETIC DEMO" : "UNVERIFIED IMPORT";
+      $("results-content").innerHTML = `
+        <article class="card">
+          <div class="draw-hero">
+            <div class="row spread">
+              <span class="pill"><span class="dot"></span>${source}</span>
+              <span class="muted" style="font-size:11px">SINGAPORE 4D FORMAT</span>
+            </div>
+            <h2 class="draw-date">${longFormat(draw.date)}</h2>
+            <div class="muted" style="font-size:12px">Draw ${esc(draw.id)} · ${date === singaporeToday() ? "Today" : "Historical draw"}</div>
+            <div class="prizes">
+              ${["first","second","third"].map((p,i) => `
+                <div class="prize ${i === 0 ? "first" : ""}">
+                  <div class="prize-label">${names[p]}</div>
+                  <button class="number" data-explore="${draw[p]}" aria-label="Explore ${draw[p]}, ${names[p]}">${draw[p]}</button>
+                </div>`).join("")}
+            </div>
+          </div>
+          <div class="pad">
+            <div class="section-label"><h3>Starter prizes</h3><small>10 winning numbers</small></div>
+            <div class="number-grid">${grid(draw.starters)}</div>
+            <div class="divider"></div>
+            <div class="section-label"><h3>Consolation prizes</h3><small>10 winning numbers</small></div>
+            <div class="number-grid">${grid(draw.consolation)}</div>
+            <p class="muted" style="font-size:11px;margin:20px 0 0">
+              ${dataset.kind === "demo" ? "Illustrative data only. Do not use to check a ticket." : "Imported data. Confirm winning numbers with the official operator."}
+            </p>
+          </div>
+        </article>`;
+    }
+    function setDate(date) {
+      $("result-date").value = date;
+      renderResults();
+    }
+    function moveDraw(direction) {
+      const date = $("result-date").value;
+      const target = direction < 0
+        ? dataset.draws.find(d => d.date < date)
+        : [...dataset.draws].reverse().find(d => d.date > date);
+      if (target) setDate(target.date);
+    }
+    function inRange(draw,q) {
+      return (!q.from || draw.date >= q.from) && (!q.to || draw.date <= q.to);
+    }
+    function numberMatches(number,q) {
+      return !q.number || (q.mode === "perm"
+        ? signature(number) === signature(q.number)
+        : number === q.number);
+    }
+    function filteredHistory() {
+      const q = historyQuery;
+      return dataset.draws.filter(d => inRange(d,q) &&
+        (!q.number || rows(d).some(r =>
+          numberMatches(r.number,q) && (q.prize === "all" || r.prize === q.prize))));
+    }
+    function renderHistory() {
+      const matches = filteredHistory();
+      const size = 15, pages = Math.max(1,Math.ceil(matches.length/size));
+      historyPage = Math.min(historyPage,pages);
+      const list = matches.slice((historyPage-1)*size,historyPage*size);
+      $("history-content").innerHTML = `
+        <div class="card-head"><h2>Draw history</h2><span class="pill">${matches.length.toLocaleString()} draws</span></div>
+        ${list.length ? `
+        <div class="table-scroll"><table>
+          <thead><tr><th>Date / draw</th><th>1st prize</th><th>2nd prize</th><th>3rd prize</th><th>${historyQuery.number ? "Matching numbers" : "Results"}</th></tr></thead>
+          <tbody>${list.map(d => `
+            <tr>
+              <td><strong>${format(d.date)}</strong><br><small>${esc(d.id)}</small></td>
+              <td>${numLink(d.first)}</td><td>${numLink(d.second)}</td><td>${numLink(d.third)}</td>
+              <td>${historyQuery.number
+                ? rows(d).filter(r => numberMatches(r.number,historyQuery) &&
+                    (historyQuery.prize === "all" || r.prize === historyQuery.prize))
+                    .map(r => `${numLink(r.number)} <small>${names[r.prize]}</small>`).join("<br>")
+                : `<button class="btn small" data-date="${d.date}">View all 23 →</button>`}</td>
+            </tr>`).join("")}</tbody>
+        </table></div>` : `<div class="empty"><strong>No matching draws</strong>Try a broader date range or a different number.</div>`}
+        <div class="pagination">
+          <span>Page ${historyPage} of ${pages} · Loaded archive only</span>
+          <div class="row">
+            <button class="btn small" data-hpage="-1" ${historyPage===1?"disabled":""}>← Previous</button>
+            <button class="btn small" data-hpage="1" ${historyPage===pages?"disabled":""}>Next →</button>
+          </div>
+        </div>`;
+    }
+    function rangeOK(from,to) {
+      if (from && to && from > to) { toast("The start date must be on or before the end date."); return false; }
+      return true;
+    }
+    function explore(number,mode="perm") {
+      $("explorer-number").value = number;
+      $("explorer-mode").value = mode;
+      $("explorer-from").value = "";
+      $("explorer-to").value = "";
+      explorerQuery = {number,mode,from:"",to:""};
+      matchPage = 1;
+      showTab("explorer");
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function analyse(q) {
+      const draws = dataset.draws.filter(d => inRange(d,q));
+      const hits = [];
+      for (const d of draws)
+        for (const r of rows(d))
+          if (numberMatches(r.number,q)) hits.push({...r,date:d.date,id:d.id});
+      return {draws,hits};
+    }
+    function stat(value,label,detail) {
+      return `<div class="stat"><span class="label">${label}</span><span class="value">${value}</span><small>${detail}</small></div>`;
+    }
+    function renderExplorer() {
+      const q = explorerQuery;
+      const {draws,hits} = analyse(q);
+      const family = permutations(q.number);
+      const counts = Object.fromEntries(family.map(n => [n,0]));
+      // Family tiles always show all permutations in the selected date range.
+      for (const d of draws)
+        for (const r of rows(d))
+          if (Object.hasOwn(counts,r.number)) counts[r.number]++;
+      const distinctDraws = new Set(hits.map(h => h.date)).size;
+      const rate = draws.length ? (100*distinctDraws/draws.length).toFixed(2)+"%" : "—";
+      const breakdown = Object.keys(names).map(key => ({
+        key,count:hits.filter(h => h.prize === key).length
+      }));
+      const max = Math.max(1,...breakdown.map(b => b.count));
+      const size = 20, pages = Math.max(1,Math.ceil(hits.length/size));
+      matchPage = Math.min(matchPage,pages);
+      const visible = hits.slice((matchPage-1)*size,matchPage*size);
+      const coverage = Object.values(counts).filter(n => n>0).length;
+      $("save-number").textContent = saved.includes($("explorer-number").value) ? "★ Saved" : "☆ Save";
+      $("explorer-content").innerHTML = `
+        <div class="row spread" style="margin-bottom:16px">
+          <h2 style="margin:0"><span class="number">${q.number}</span> <span class="muted" style="font-size:14px;font-weight:400">/ ${q.mode==="perm" ? family.length+" unique permutations" : "exact number"}</span></h2>
+          <span class="pill">${draws.length.toLocaleString()} draws analysed</span>
+        </div>
+        <div class="stats">
+          ${stat(hits.length.toLocaleString(),"Winning-number appearances","Counts matching prize entries")}
+          ${stat(distinctDraws.toLocaleString(),"Draws with a match","Each matching draw counted once")}
+          ${stat(rate,"Historical draw hit rate","Matching draws ÷ analysed draws")}
+          ${stat(hits.length ? format(hits[0].date) : "Not found","Latest appearance","Within the selected data range")}
+        </div>
+        <div class="layout">
+          <div class="stack">
+            <div class="card pad">
+              <div class="row spread" style="margin-bottom:16px">
+                <div><h2>Permutation family</h2><small>${coverage} of ${family.length} unique arrangements appeared in this range</small></div>
+                <span class="pill">${family.length} DISTINCT</span>
+              </div>
+              <div class="perms">${family.map(n => `
+                <button class="perm ${counts[n]?"hit":""}" data-exact="${n}">
+                  <strong>${n}</strong><small>${counts[n]} appearance${counts[n]===1?"":"s"}</small>
+                </button>`).join("")}</div>
+              <p class="muted" style="font-size:11px;margin:16px 0 0">
+                Family tiles always include all arrangements in the selected range.
+                Click a tile for exact-number analysis. Repeated digits are deduplicated;
+                for example, 1123 has 12 arrangements and 1111 has one.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>Every matching appearance</h2><span class="pill">${hits.length.toLocaleString()} entries</span></div>
+              ${visible.length ? `
+                <div class="table-scroll"><table>
+                  <thead><tr><th>Draw date</th><th>Number</th><th>Prize</th><th>Draw</th></tr></thead>
+                  <tbody>${visible.map(h => `
+                    <tr><td>${format(h.date)}</td><td>${numLink(h.number)}</td>
+                    <td>${names[h.prize]}</td><td><button class="btn small" data-date="${h.date}">${esc(h.id)} →</button></td></tr>
+                  `).join("")}</tbody>
+                </table></div>` :
+                `<div class="empty"><strong>No appearances found</strong>This does not imply that a future appearance is more likely.</div>`}
+              <div class="pagination">
+                <span>Page ${matchPage} of ${pages}</span>
+                <div class="row">
+                  <button class="btn small" data-mpage="-1" ${matchPage===1?"disabled":""}>← Previous</button>
+                  <button class="btn small" data-mpage="1" ${matchPage===pages?"disabled":""}>Next →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="stack">
+            <div class="card pad">
+              <h3>Appearances by prize</h3>
+              <div class="breakdown">${breakdown.map(b => `
+                <div class="bar-row"><span>${names[b.key]}</span>
+                  <div class="track"><div class="fill" style="width:${100*b.count/max}%"></div></div>
+                  <strong>${b.count}</strong>
+                </div>`).join("")}</div>
+            </div>
+            <div class="mini-callout">
+              <h3>Occurrences ≠ draws.</h3>
+              <p>Multiple permutations can appear in one draw. We separate winning-number appearances from draws with a match so the frequency is not inflated.</p>
+              <p style="margin-bottom:0">These are descriptive statistics, not forecasts or betting advice.</p>
+            </div>
+          </aside>
+        </div>`;
+    }
+    function saveNumber() {
+      const n = $("explorer-number").value.trim();
+      if (!numValid(n)) { toast("Enter exactly four digits first."); return; }
+      saved = saved.includes(n) ? saved.filter(x => x !== n) : [...saved,n];
+      try { localStorage.setItem(SAVED_KEY,JSON.stringify(saved)); }
+      catch { toast("Saved for this session only; browser storage is unavailable."); }
+      updateChrome();
+      renderExplorer();
+      renderSaved();
+    }
+    function renderSaved() {
+      if (!saved.length) {
+        $("saved-content").innerHTML = `<div class="card empty"><strong>No numbers saved yet.</strong>Open the number explorer and select “Save” to build your shortlist.</div>`;
+        return;
+      }
+      $("saved-content").innerHTML = `<div class="watch-grid">${saved.map(n => {
+        const {hits} = analyse({number:n,mode:"exact",from:"",to:""});
+        return `<div class="card pad">
+          <div class="row spread"><span class="watch-number">${n}</span><button class="btn small" data-remove="${n}" aria-label="Remove ${n}">×</button></div>
+          <div class="coverage-line"><span>Exact appearances</span><strong>${hits.length}</strong></div>
+          <div class="coverage-line"><span>Latest in archive</span><strong>${hits[0] ? format(hits[0].date) : "Not found"}</strong></div>
+          <button class="btn full" style="margin-top:16px" data-explore="${n}">Explore number →</button>
+        </div>`;
+      }).join("")}</div>`;
+    }
+
+    function download(name,content,type) {
+      const url = URL.createObjectURL(new Blob([content],{type}));
+      const a = document.createElement("a");
+      a.href=url; a.download=name;
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url),1000);
+    }
+    function csvCell(value) {
+      let s = String(value);
+      // Protect spreadsheet users from formula injection in imported IDs.
+      if (/^[\s]*[=+\-@]/.test(s)) s="'"+s;
+      return '"'+s.replace(/"/g,'""')+'"';
+    }
+    function exportCSV(draws,name) {
+      const source = dataset.kind === "demo" ? "synthetic-demo" : "user-import-unverified";
+      const lines = [["dataset","draw_id","date","prize","number"].map(csvCell).join(",")];
+      for (const draw of draws)
+        for (const r of rows(draw))
+          lines.push([source,draw.id,draw.date,names[r.prize],r.number].map(csvCell).join(","));
+      download(name,"\uFEFF"+lines.join("\r\n"),"text/csv;charset=utf-8");
+      toast("CSV exported. Set the number column to Text when importing into a spreadsheet.");
+    }
+    function importArchive(text) {
+      try {
+        const draws = validate(JSON.parse(text));
+        if (!confirm(`Replace the current archive with ${draws.length.toLocaleString()} validated draws? Export a backup first if needed.`))
+          return;
+        dataset = {kind:"imported",draws};
+        const stored = persist();
+        refreshDataset();
+        $("import-text").value = "";
+        if (stored) toast(`Imported ${draws.length.toLocaleString()} draws. Source authenticity is unverified.`);
+      } catch (error) { toast("Import failed: "+error.message); }
+    }
+    function refreshDataset() {
+      historyPage=1; matchPage=1;
+      updateChrome();
+      setDate(dataset.draws.some(d => d.date === singaporeToday())
+        ? singaporeToday() : dataset.draws[0].date);
+      renderHistory(); renderExplorer(); renderSaved();
+    }
+
+    document.addEventListener("click",event => {
+      const b = event.target.closest("button,a.brand");
+      if (!b) return;
+      if (b.matches("a.brand")) { event.preventDefault(); showTab("results"); }
+      if (b.dataset.tab) showTab(b.dataset.tab);
+      if (b.dataset.explore) explore(b.dataset.explore);
+      if (b.dataset.exact) {
+        $("explorer-number").value=b.dataset.exact;
+        $("explorer-mode").value="exact";
+        explorerQuery={...explorerQuery,number:b.dataset.exact,mode:"exact"};
+        matchPage=1; renderExplorer();
+      }
+      if (b.dataset.date) { setDate(b.dataset.date); showTab("results"); window.scrollTo({top:0,behavior:"smooth"}); }
+      if (b.dataset.hpage) { historyPage+=Number(b.dataset.hpage); renderHistory(); }
+      if (b.dataset.mpage) { matchPage+=Number(b.dataset.mpage); renderExplorer(); }
+      if (b.dataset.remove) {
+        saved=saved.filter(n => n!==b.dataset.remove);
+        try { localStorage.setItem(SAVED_KEY,JSON.stringify(saved)); } catch {}
+        updateChrome(); renderSaved(); renderExplorer();
+      }
+    });
+    $("prev-draw").onclick=() => moveDraw(-1);
+    $("next-draw").onclick=() => moveDraw(1);
+    $("result-date").onchange=() => {
+      if ($("result-date").value) renderResults();
+    };
+    $("quick-search").onsubmit=event => {
+      event.preventDefault(); explore($("quick-number").value);
+    };
+    $("history-form").onsubmit=event => {
+      event.preventDefault();
+      const q = {
+        number:$("history-number").value.trim(),mode:$("history-mode").value,
+        prize:$("history-prize").value,from:$("history-from").value,to:$("history-to").value
+      };
+      if (!rangeOK(q.from,q.to)) return;
+      historyQuery=q; historyPage=1; renderHistory();
+    };
+    $("reset-history").onclick=() => {
+      $("history-form").reset();
+      historyQuery={number:"",mode:"exact",prize:"all",from:"",to:""};
+      historyPage=1; renderHistory();
+    };
+    $("explorer-form").onsubmit=event => {
+      event.preventDefault();
+      const q = {
+        number:$("explorer-number").value.trim(),mode:$("explorer-mode").value,
+        from:$("explorer-from").value,to:$("explorer-to").value
+      };
+      if (!rangeOK(q.from,q.to)) return;
+      explorerQuery=q; matchPage=1; renderExplorer();
+    };
+    $("save-number").onclick=saveNumber;
+    $("explorer-number").oninput=() => {
+      $("save-number").textContent=saved.includes($("explorer-number").value) ? "★ Saved" : "☆ Save";
+    };
+    $("export-history").onclick=() => exportCSV(filteredHistory(),"fourfold-matching-draws.csv");
+    $("export-csv").onclick=() => exportCSV(dataset.draws,"fourfold-archive.csv");
+    $("export-json").onclick=() => download(
+      "fourfold-archive.json",
+      JSON.stringify({
+        kind:dataset.kind,
+        note:dataset.kind==="demo" ? "Synthetic demonstration data; not official results." : "User import; unverified.",
+        draws:dataset.draws
+      },null,2),
+      "application/json"
+    );
+    $("import-paste").onclick=() => importArchive($("import-text").value);
+    $("import-file").onchange=async event => {
+      const file=event.target.files[0];
+      if (!file) return;
+      if (file.size>50*1024*1024) {
+        toast("Choose a JSON file smaller than 50 MB.");
+        event.target.value="";
+        return;
+      }
+      try { importArchive(await file.text()); }
+      catch { toast("The selected file could not be read."); }
+      event.target.value="";
+    };
+    $("restore-demo").onclick=() => {
+      if (!confirm("Replace the current archive with synthetic demonstration results?")) return;
+      dataset=makeDemo(); persist(); refreshDataset();
+    };
+
+    refreshDataset();
+  </script>
+</body>
+</html>
